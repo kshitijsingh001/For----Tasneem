@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Tasneem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Inter, sans-serif;
+background:#06060f;
+color:white;
+overflow-x:hidden;
+}
+
+/* star background */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:42px 42px;
+opacity:.15;
+animation:stars 90s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-2000px)}
+}
+
+section{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:60px 20px;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+padding:60px 40px;
+border-radius:30px;
+backdrop-filter:blur(12px);
+max-width:900px;
+box-shadow:0 25px 80px rgba(0,0,0,.7);
+}
+
+h1{
+font-family:"Playfair Display",serif;
+font-size:clamp(2.7rem,5vw,4.2rem);
+margin-bottom:20px;
+}
+
+p{
+font-size:clamp(1.05rem,1.2vw,1.3rem);
+line-height:1.8;
+opacity:.9;
+}
+
+.photo{
+width:min(300px,80vw);
+height:min(300px,80vw);
+object-fit:cover;
+border-radius:24px;
+margin-top:30px;
+box-shadow:0 30px 70px rgba(0,0,0,.7);
+}
+
+.btn{
+margin-top:35px;
+padding:16px 36px;
+font-size:18px;
+border-radius:50px;
+border:none;
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+color:white;
+cursor:pointer;
+font-weight:500;
+}
+
+.secret{
+margin-top:20px;
+background:none;
+border:none;
+color:#ffd6dd;
+text-decoration:underline;
+font-size:15px;
+cursor:pointer;
+}
+
+.music{
+position:fixed;
+bottom:25px;
+right:25px;
+width:58px;
+height:58px;
+border-radius:50%;
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+cursor:pointer;
+z-index: 1000;
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+pointer-events:none;
+font-size:18px;
+animation:float 2s linear forwards;
+}
+
+@keyframes float{
+0%{opacity:1;transform:translateY(0)}
+100%{opacity:0;transform:translateY(-120px)}
+}
+
+/* letter modal */
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+display:flex;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:.35s;
+padding:20px;
+z-index:50;
+}
+
+.modal.active{visibility:visible;opacity:1}
+
+.letterBox{
+background:linear-gradient(180deg,#fffdf8,#f5efe6);
+color:#222;
+max-width:720px;
+width:100%;
+max-height:75vh;
+padding:50px 40px;
+border-radius:18px;
+box-shadow:0 40px 120px rgba(0,0,0,.6);
+overflow-y:auto;
+text-align:left;
+border:1px solid rgba(0,0,0,.08);
+}
+
+.letterBox p{
+font-size:18px;
+line-height:1.9;
+font-family:Inter, sans-serif;
+letter-spacing:.2px;
+}
+
+.letterBox::-webkit-scrollbar{width:8px}
+.letterBox::-webkit-scrollbar-thumb{background:#ff8fa3;border-radius:10px}
+.letterBox::-webkit-scrollbar-track{background:transparent}
+
+.letterBox p{
+font-size:18px;
+line-height:1.9;
+}
+
+.specialBtn{
+margin-top:30px;
+padding:14px 30px;
+background:#ff4d6d;
+border:none;
+color:white;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:25px;
+font-size:22px;
+color:white;
+cursor:pointer;
+}
+
+/* video modal */
+.videoModal{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:.4s;
+z-index:1000;
+}
+
+.videoModal.active{visibility:visible;opacity:1}
+
+.videoModal video{
+width:90vw;
+max-height:80vh;
+border:none;
+border-radius:12px;
+}
+
+/* final love screen */
+
+.loveScreen{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:1s;
+z-index:100;
+text-align:center;
+}
+
+.loveScreen.active{visibility:visible;opacity:1}
+
+.loveText{
+font-size:clamp(2.2rem,6vw,5rem);
+font-family:"Playfair Display",serif;
+background:linear-gradient(90deg,#ff4d6d,#ffb3c1,#ff4d6d);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:40px;
+}
+
+.loveActions button{
+padding:166px 36px;
+padding: 16px 36px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+color:white;
+cursor:pointer;
+box-shadow:0 15px 40px rgba(255,77,109,.4);
+}
+
+
+
+/* ===== CINEMATIC BACKGROUND ===== */
+body{
+background:radial-gradient(circle at 20% 20%,#1a001f,#000);
+background-attachment:fixed;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(#ff4d6d22 1px,transparent 1px);
+background-size:40px 40px;
+animation:starsMove 120s linear infinite;
+z-index:-1;
+}
+
+@keyframes starsMove{
+from{transform:translateY(0)}
+to{transform:translateY(-1000px)}
+}
+
+/* ===== APPLE STYLE GLASS CARD ===== */
+.mainCard{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:30px;
+box-shadow:0 40px 120px rgba(0,0,0,.7);
+}
+
+/* ===== ROMANTIC BUTTON ===== */
+button{
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+border:none;
+padding:14px 30px;
+border-radius:40px;
+font-weight:600;
+letter-spacing:.5px;
+color:white;
+cursor:pointer;
+transition:.35s;
+box-shadow:0 15px 40px rgba(255,77,109,.4);
+}
+
+button:hover{
+transform:translateY(-3px) scale(1.04);
+box-shadow:0 20px 50px rgba(255,77,109,.6);
+}
+
+/* ===== PHOTO MEMORY SLIDER ===== */
+.photoGallery{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.photoGallery img{
+width:140px;
+height:140px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.5);
+transition:.5s;
+}
+
+.photoGallery img:hover{
+transform:scale(1.15) rotate(-2deg);
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+position:fixed;
+font-size:20px;
+animation:floatHeart 6s linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatHeart{
+0%{transform:translateY(0) scale(0);opacity:1}
+100%{transform:translateY(-800px) scale(1.5);opacity:0}
+}
+
+
+
+/* ===== CINEMATIC INTRO SCREEN ===== */
+.introScreen{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+color:white;
+font-family:'Playfair Display',serif;
+text-align:center;
+}
+
+.introTitle{
+font-size:clamp(2rem,5vw,4rem);
+letter-spacing:2px;
+margin-bottom:20px;
+animation:fadeIn 2s ease forwards;
+}
+
+.enterBtn{
+margin-top:30px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== ENVELOPE MESSAGE BUTTON ===== */
+.envelopeBtn{
+margin-top:30px;
+display:inline-block;
+padding:14px 28px;
+border-radius:40px;
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+color:#fff;
+font-weight:600;
+letter-spacing:.6px;
+cursor:pointer;
+box-shadow:0 15px 40px rgba(255,77,109,.5);
+transition:.35s;
+}
+
+.envelopeBtn:hover{
+transform:translateY(-3px) scale(1.05);
+}
+
+/* ===== PHOTO SLIDER ===== */
+.slider{
+margin-top:50px;
+overflow:hidden;
+width:100%;
+}
+
+.sliderTrack{
+display:flex;
+gap:20px;
+animation:slide 25s linear infinite;
+}
+
+.slider img{
+width:160px;
+height:160px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+
+@keyframes slide{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="introScreen" id="introScreen">
+<div class="introTitle">For Tasneem Only ❤️</div>
+<div>Someone made something special for you...</div>
+<button class="enterBtn" onclick="enterSite()">Enter</button>
+</div>
+
+
+<section>
+<div class="card">
+<h1>For the most special person in my life.</h1> 
+<p>This page is for my Tasneem -- all corners of my heart dedicated only to her.❤️</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h1>" Hello my Tassu..Kaisi ho ? Hope sab achha hoga! aur khush bhi hogi ! . "</h1>
+<p>Out of billions of people in this world, somehow you became my favourite person. And for that, I will always be grateful to God. 
+You are truly one of the most beautiful things that ever happened to my life.</p>
+<img src="photo1.jpeg" class="photo" />
+</div>
+</section>
+
+<section>
+<div class="card">
+<h1>I know I have made a very serious mistake, and I’m not here to deny it.</h1>
+<p>I understand that my actions were enough to break your trust, hurt your heart, and disturb your peace. 
+I take full responsibility for it.</p> 
+<p>Only God knows how much guilt I carry in my heart every single day.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h1>But there is one thing I cannot accept — a life where you slowly turn into just a memory.</h1>
+<p>Yes, I made a mistake… and I have cried for it more times than I can count. 
+Maybe this is my punishment — that the one person I used to share all my happiness and pain with… is no longer beside me.
+And now I feel that emptiness every day.</p>
+<img src="photo2.jpeg" class="photo" />
+</div>
+</section>
+
+<section>
+<div class="card">
+<h1>Hold me once again, Tasneem. Let me fix what I broke </h1>
+
+<button class="secret" onclick="openLetter()">Secret message for Tasneem</button>
+
+</div>
+</section>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="videoModal" id="videoModal">
+<div class="close" onclick="closeVideo()" style="z-index:1001">✕</div>
+<video id="videoPlayer" controls style="width:90vw;max-height:80vh;border-radius:12px;">
+<source src="video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="modal" id="modal">
+
+<div class="close" onclick="closeLetter()">✕</div>
+
+<div class="letterBox">
+
+<p> Kaisi ho ? Sab achha to hai naa ? Tabiyat kaisa hai aur Roja kaisa jaa raha hai ? Hope sab kuch achha hoga .
+Haa pata hai meko mai sayad maafi ke layak nahi hu.Baar baar apna muh utha ke aa jata hu kyuki mujhe pyaar hai tumse . 
+Galti kubool hai mujhe uski saja bhi qubool hai mujhe jo saja dena hai marna hai gaali dena hai sab karlo bass mere ankho me base tumhare saath jo khwaab hai unko mat chino. 
+Hum jarur ladte the jhagatde the lekin kab tumhari aadat lagg gyi kab tumhare hone se sukoon milne laga kab tumse pyaar ho gya pata hi nahi chala yaar. 
+And i promise ki jo ghar maine toda hai naa uss ghar ko mai banaunga tu jaisa bologi waisa bann jaunga lekin yuu akela chor mujhe mat jaa yaar ..
+Sach batau to mai har roj bikhar raha hu , samet le yaar ek akhiri baar yaar .phir aage ki jindagi mai sambhal lunga. 
+Mujhe aaj v yaad hai tumne kaha tha tasneem ki God/Allah tumhare gunaho ko maaf karta hai tum galtiyo ko maan lo agar wo sudharne ka ek mauka deta hai. 
+Wo ek akhiri mauka mujhe v dede yaar , mere saath to naa-insaaf to nahi hona chahiye naa. Tumhare bagair ye festival ye subah ye shaam kuch v achha nahi lagg raha yrr.
+Ek akhiri dafa haath pakad le yaar , mujhe tere saath jeena hai yrr bahut door jana hai tere saath . 
+Mai doob raha hu tere bin ho sake to bacha lo ek akhiri baar.Tum to mera Pyaar hai yaar,mera dharm , mera jaat sab tum hi hai abb.Tu kahe to mai mandir chal l, tu kah de to mai Masjid Chal lu . 
+Mera apna koi nahi hai jitta kareeb tum ho gayi ha, tu jo kah de wo sab qabool hai tasneem bass tumhara akela chor jaana bikher raha hai mujhe.
+Tumhare haath me hai ho sake to apna samjh ke galti maaf karke ek baar gale laga le yrr .Tere goda me sarr rakh ke maafi mangna hai yarr.
+Tu kahe to tere saath Roja v qabool hai , tere sath Iftaar v Qabool hai , tere saath Namaz v qabool hai kyuki mujhe tum kabool hai .
+</p>
+
+<button class="specialBtn" onclick="showLove()">Click here. Something for you</button>
+
+</div>
+
+</div>
+
+<div class="loveScreen" id="loveScreen">
+
+<div class="loveText">
+I LOVE YOU TASSU<br>
+AND I WILL ALWAYS<br>
+CONTINUE TO LOVE YOU ❤️
+</div>
+
+<div class="loveActions">
+<button onclick="playFinalVideo()">Must Watch</button>
+</div>
+
+</div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const video = document.getElementById("videoPlayer");
+const videoModal = document.getElementById("videoModal");
+
+music.volume = 0.4;
+
+// hearts
+window.addEventListener("mousemove",e=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=e.pageX+"px";
+heart.style.top=e.pageY+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+});
+
+/* manual toggle button */
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+// video fixed logic
+function playFinalVideo(){
+    /* STOP BACKGROUND MUSIC COMPLETELY */
+    music.pause();
+    music.currentTime = 0;
+
+    /* SHOW VIDEO MODAL */
+    videoModal.classList.add("active");
+
+    /* PLAY VIDEO */
+    video.currentTime = 0;
+    video.play();
+}
+
+function closeVideo(){
+    videoModal.classList.remove("active");
+    video.pause();
+    // Resume background music if you want, or leave it off
+    music.play();
+}
+
+// letter
+const modal=document.getElementById("modal");
+function openLetter(){modal.classList.add("active");}
+function closeLetter(){modal.classList.remove("active");}
+
+// love message
+function showLove(){
+modal.classList.remove("active");
+document.getElementById("loveScreen").classList.add("active");
+}
+
+function enterSite(){
+const intro=document.getElementById("introScreen");
+intro.style.opacity="0";
+intro.style.pointerEvents="none";
+// Start music only after user clicks Enter to comply with browser rules
+music.play();
+setTimeout(()=>intro.remove(),800);
+}
+
+/* FLOATING HEART GENERATOR */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.color=`hsl(${Math.random()*20+340},100%,70%)`;
+heart.style.fontSize=(Math.random()*20+16)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,700);
+
+/* TYPEWRITER EFFECT FOR LETTER */
+function typeEffect(el){
+const text=el.innerHTML;
+el.innerHTML="";
+let i=0;
+function type(){
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,18);
+}
+}
+type();
+}
+
+window.addEventListener("load",()=>{
+const letter=document.querySelector('.letterBox p');
+if(letter){
+setTimeout(()=>typeEffect(letter),800);
+}
+});
+
+</script>
+
+</body>
+</html>
